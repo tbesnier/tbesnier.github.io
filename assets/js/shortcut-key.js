@@ -1,0 +1,1 @@
+document.addEventListener("readystatechange",()=>{if("interactive"===document.readyState){const t=navigator.platform.toUpperCase().indexOf("MAC")>=0,e=document.getElementById("search-shortcut");e&&t&&(e.textContent="\u2318 k")}});
