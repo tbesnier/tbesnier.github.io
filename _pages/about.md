@@ -2,23 +2,23 @@
 layout: about
 title: about
 permalink: /
-subtitle:
+subtitle: Postdoctoral researcher · Pioneer Centre for AI, University of Copenhagen
 
 profile:
   align: right
   image: photo.jpeg
-  image_circular: True # crops the image to make it circular
-  more_info: >
-    <p>Øster Voldgade 3, Copenhagen, Denmark</p>
+  image_circular: true # crops the image to make it circular
 
-news: true # includes a list of news items
-ongoing_projects: true
-selected_papers: true # includes a list of papers marked as "selected={true}"
-social: true # includes social icons at the bottom of the page
+# shown under the name: email (from _config.yml), address and profile links
+contact:
+  address: Øster Voldgade 3, Copenhagen, Denmark
+
+research: true # research themes, from _data/research.yml
+news: true # latest news items
+ongoing_projects: true # from _data/ongoing_projects.yml
+selected_papers: true # papers marked selected={true} in _bibliography/papers.bib
 ---
 
-Freshly graduated from [CRIStAL](https://www.cristal.univ-lille.fr/?rubrique9) at the University of Lille, in France. I am working on developing algorithms and new
-methods for 3D/4D deformation models of non-rigid shapes. My work was supervised by Prof. [Mohamed Daoudi](https://scholar.google.com/citations?user=7UoD6McAAAAJ&hl=en) (IMT Nord-Europe) and
-[Sylvain Arguillère](https://cv.hal.science/sylvain-arguillere) (Laboratoire Painlevé, CNRS).
+I'm a postdoctoral researcher at the [Pioneer Centre for AI](https://www.aicentre.dk/people), University of Copenhagen, working with [Stefan Sommer](https://scholar.google.com/citations?user=GGh0haAAAAAJ&hl=da) on [DIGIFABA](https://datascience.novonordiskfonden.dk/projects/decoding-faba-bean-yield-stability-from-in-field-image-data-to-mechanistic-models-digifaba/). I work on geometric deep learning for 3D and 4D shapes: models of deformation that don't depend on how a surface is meshed. I've applied this to human body and face motion, and now to plant growth.
 
-I am currently enrolled as a Postdoc at the University of Copenhagen, in the [Pioneer Centre for AI](https://www.aicentre.dk/people) under the supervision of [Stefan Sommer](https://scholar.google.com/citations?user=GGh0haAAAAAJ&hl=da).
+I did my [PhD](https://hal.science/tel-05431620) at the University of Lille with [Mohamed Daoudi](https://scholar.google.com/citations?user=7UoD6McAAAAJ&hl=en) and [Sylvain Arguillère](https://cv.hal.science/sylvain-arguillere).

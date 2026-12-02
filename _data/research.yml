@@ -1,0 +1,58 @@
+# Research themes shown on the home page (_includes/research.liquid).
+# `key` is the citation key in _bibliography/papers.bib: the link jumps to that
+# paper on /publications/. `image` should be a PNG/JPG in assets/img/ so that
+# the build creates the smaller .webp copies.
+
+- title: Motions and deformations
+  image: /assets/img/publication_preview/scanmove.png
+  image_alt: Walking and running motions transferred to body scans with different meshes
+  summary: >-
+    How human bodies move and deform when no two scans share the same mesh.
+    ScanMove predicts and transfers motions such as walking and running onto
+    raw body scans; PaNDaS restricts deformations to chosen body parts, so
+    poses can be mixed and edited locally.
+  papers:
+    - key: besnier2025scanmove
+      label: ScanMove
+      venue: C&G 2025
+    - key: besnier2026pandas
+      label: PaNDaS
+      venue: CVPR 2026
+
+- title: 3D talking heads
+  image: /assets/img/publication_preview/ScanTalk_ext.png
+  image_alt: Any 3D face mesh animated from any audio snippet
+  summary: >-
+    Animating any 3D face from speech, including raw scans with arbitrary
+    topology. ScanTalk was the first talking-head model to work across mesh
+    structures; its journal extension trains directly on unregistered meshes
+    and proposes better lip-sync metrics; FreeTalk adds control over emotion.
+  papers:
+    - key: nocentini2024scantalk
+      label: ScanTalk
+      venue: ECCV 2024
+    - key: nocentini2026beyondfixedtopologies
+      label: Beyond Fixed Topologies
+      venue: IJCV 2026
+    - key: nocentini2026freetalk
+      label: FreeTalk
+      venue: preprint
+
+- title: Shape processing
+  image: /assets/img/publication_preview/SubRiemannian.png
+  image_alt: Oriented point clouds of a bunny, a human body and a plant, with the contact geometry used to compare oriented points
+  summary: >-
+    Comparing and modelling shapes independently of how they are sampled:
+    stochastic shape evolution in function spaces, geometric measures as
+    mesh-invariant losses, and a sub-Riemannian structure that keeps close
+    but distinct surfaces, like the two sides of a leaf, apart.
+  papers:
+    - key: baker2023functionspace
+      label: Stochastic shape evolution
+      venue: SCIA 2023
+    - key: besnier2023geometricmeasures
+      label: Geometric measures
+      venue: C&G 2023
+    - key: besnier2026subriemannian
+      label: Sub-Riemannian oriented point clouds
+      venue: preprint

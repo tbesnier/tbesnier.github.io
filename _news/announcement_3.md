@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Attended [CVPR 2026](https://cvpr.thecvf.com/Conferences/2026) in Denver, CO to present _PaNDaS: Learnable Deformation Modeling with Localized Control_ !
+Attended [CVPR 2026](https://cvpr.thecvf.com/Conferences/2026) in Denver, CO to present _PaNDaS: Learnable Shape Interpolation Modeling with Localized Control_ !

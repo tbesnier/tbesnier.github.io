@@ -10,6 +10,10 @@
       {% assign display_category = 'Conference' %}
     {% elsif category_class == 'preprints' %}
       {% assign display_category = 'Preprint' %}
+    {% elsif category_class == 'workshop-communications' %}
+      {% assign display_category = 'Workshop' %}
+    {% elsif category_class == 'thesis' %}
+      {% assign display_category = 'Thesis' %}
     {% endif %}
   {% endif %}
 
@@ -133,7 +137,11 @@
           {%- endif -%}
 
           {%- if forloop.length > 1 -%}
-            {% if forloop.first == false %},&nbsp;{% endif %}
+            {%- comment -%} "A and B" for two authors, "A, B, and C" otherwise {%- endcomment -%}
+            {%- if forloop.first == false %}
+              {%- unless forloop.length == 2 and author_array_limit == author_array_size -%},{%- endunless -%}
+              &nbsp;
+            {%- endif %}
             {%- if forloop.last and author_array_limit == author_array_size %}and&nbsp;{% endif -%}
           {% endif %}
           {%- if author_is_self -%}
@@ -210,10 +218,15 @@
       {% elsif proceedings contains entry.type %}
         {% capture entrytype %}<em>In {{ entry.booktitle }}</em>{% endcapture %}
       {% elsif thesis contains entry.type %}
-        {% capture entrytype %}<em>{{ entry.school }}</em>{% endcapture %}
+        {% capture entrytype %}<em>PhD thesis, {{ entry.school }}</em>{% endcapture %}
+      {% elsif entry.eprint %}
+        {% capture entrytype %}<em>arXiv preprint arXiv:{{ entry.eprint }}</em>{% endcapture %}
       {% else %}
         {% capture entrytype %}{% endcapture %}
       {% endif %}
+      {% comment %} reset per entry: Liquid variables otherwise leak into the next paper {% endcomment %}
+      {% assign entrymonth = '' %}
+      {% assign entryyear = '' %}
       {% if entry.month %}
         {% capture entrymonth %}{{ " " }}{{ entry.month | capitalize }}{% endcapture %}
       {% endif %}
@@ -252,7 +265,10 @@
           <a class="abstract btn btn-sm z-depth-0" role="button">Abstract</a>
         {% endif %}
         {% if entry.arxiv %}
-          <a href="http://arxiv.org/abs/{{ entry.arxiv }}" class="btn btn-sm z-depth-0" role="button">arXiv</a>
+          <a href="https://arxiv.org/abs/{{ entry.arxiv }}" class="btn btn-sm z-depth-0" role="button">arXiv</a>
+        {% endif %}
+        {% if entry.doi %}
+          <a href="https://doi.org/{{ entry.doi }}" class="btn btn-sm z-depth-0" role="button">DOI</a>
         {% endif %}
         {% if entry.bibtex_show %}
           <a class="bibtex btn btn-sm z-depth-0" role="button">BibTeX</a>

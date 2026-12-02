@@ -1,4 +1,5 @@
-{% if site.email %}
+{% comment %} skip_email=true: the caller already shows the address {% endcomment %}
+{% if site.email and include.skip_email != true %}
   <a href="mailto:{{ site.email | encode_email }}" title="email"><i class="fa-solid fa-envelope"></i></a>
 {% endif %}
 {% if site.telegram_username %}

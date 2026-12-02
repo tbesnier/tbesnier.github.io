@@ -1,10 +1,16 @@
+# CV page (/cv/), rendered by _layouts/cv.liquid.
+# Section types: map, time_table, list, nested_list, list_groups, and
+# bibliography (the papers in _bibliography/papers.bib, kept in sync automatically).
+
 - title: General Information
   type: map
   contents:
     - name: Full Name
       value: Thomas Besnier
+    - name: Position
+      value: Postdoctoral researcher, Pioneer Centre for AI, University of Copenhagen
     - name: Email
-      value: thobsn1@gmail.com
+      value: thomas.besnier@di.ku.dk
     - name: Website
       value: https://tbesnier.github.io/
 
@@ -16,110 +22,84 @@
       year: 2026 - 2027
     - title: Visiting Scholar
       institution: Center for Imaging Science (CIS), Johns Hopkins University, US
-      year: 2023 - 2023
-    - title: Ph.D.
+      year: 2023
+    - title: Ph.D. candidate
       institution: CRIStAL, University of Lille, FR
       year: 2022 - 2025
     - title: Research Internship
       institution: DIKU, University of Copenhagen, DK
-      year: 2022 - 2022
+      year: 2022
     - title: Data Scientist Intern
-      institution: Electro Depot (retail company)
+      institution: Electro Depot (retail company), FR
       year: 2020 - 2021
 
 - title: Education
   type: time_table
   contents:
     - title: Ph.D.
-      institution: University of Lille
+      institution: University of Lille, FR
       year: 2022 - 2025
       description:
-        - "Thesis title: Reparametrization invariance in geometric deep learning: applications to human body and face motion synthesis."
+        - "Thesis: Reparametrization invariance in geometric deep learning: applications to human body and face motion synthesis."
+        - "Supervised by Mohamed Daoudi and Sylvain Arguillère. Defended on November 25, 2025."
     - title: M.Sc. Computer Science Engineering
-      institution: Centrale Lille Institut
+      institution: Centrale Lille Institut, FR
       year: 2018 - 2022
       description:
-        - "Research internship title: On stochastic shape analysis and applications to phylogenetics."
+        - "Research internship: On stochastic shape analysis and applications to phylogenetics."
     - title: M.Sc. Mathematics
-      institution: University of Lille
+      institution: University of Lille, FR
       year: 2018 - 2022
       description:
-        - "Thesis title: On reparameterization invariance and applications to geometric neural networks."
+        - "Thesis: On reparameterization invariance and applications to geometric neural networks."
 
-- title: Research Publications
-  type: nested_list
-  contents:
-    - title: Preprint
-      items:
-        - 'F. Nocentini, T. Besnier, C. Ferrari, S. Berretti, and M. Daoudi, "Freetalk: Emotional topology-free 3D talking heads," 2026. arXiv: 2603.15512 [cs.CV]. URL: https://arxiv.org/abs/2603.15512.'
-    - title: Journal Articles
-      items:
-        - 'F. Nocentini, T. Besnier, C. Ferrari, S. Arguillere, S. Berretti, and M. Daoudi, "Beyond fixed topologies: Unregistered training and comprehensive evaluation metrics for 3D talking heads," International Journal of Computer Vision, vol. 134, 2026. eprint: 2410.11041 [cs.CV]. URL: https://link.springer.com/article/10.1007/s11263-025-02726-7.'
-        - 'T. Besnier, S. Arguillere, and M. Daoudi, "Scanmove: Motion prediction and transfer for unregistered body meshes," Computers & Graphics, vol. 132, p. 104409, 2025. DOI: https://doi.org/10.1016/j.cag.2025.104409.'
-        - 'T. Besnier, E. Pierson, S. Arguillere, and M. Daoudi, "Toward mesh-invariant 3D generative deep learning with geometric measures," Computers & Graphics, 2023. DOI: https://doi.org/10.1016/j.cag.2023.06.027.'
-    - title: Conference Proceedings
-      items:
-        - 'T. Besnier, E. Pierson, S. Arguillere, M. Ovsjanikov, and M. Daoudi, "Partial non-rigid deformations and interpolations of human body surfaces," in Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2026. arXiv: 2412.02306 [cs.CV]. URL: https://arxiv.org/abs/2412.02306.'
-        - 'F. Nocentini, T. Besnier, C. Ferrari, S. Arguillere, S. Berretti, and M. Daoudi, "Scantalk: 3D talking heads from unregistered scans," in Proceedings of the European Conference on Computer Vision (ECCV), 2024.'
-        - 'E. Baker, T. Besnier, and S. Sommer, "A function space perspective on stochastic shape evolution," in Image Analysis, R. Gade, M. Felsberg, and J.-K. Kamarainen, Eds., Cham: Springer Nature Switzerland, 2023, pp. 278-292.'
-        - 'E. Pierson, T. Besnier, M. Daoudi, and S. Arguillere, "Parameterization Robustness of 3D Auto-Encoders," in Eurographics Workshop on 3D Object Retrieval, S. Berretti, T. Theoharis, M. Daoudi, C. Ferrari, and R. C. Veltkamp, Eds., The Eurographics Association, 2022. DOI: 10.2312/3dor.20221180.'
+- title: Publications
+  type: bibliography
 
-- title: Skills
-  type: map
+- title: Talks and Presentations
+  type: list
   contents:
-    - name: Languages
-      value: Strong reading, writing and speaking competencies in English and French (mother tongue).
-    - name: Coding
-      value: Python, C++, SQL, LaTeX, ...
-    - name: Databases
-      value: MySQL, PostgreSQL, SparkSQL
-    - name: Web Dev
-      value: HTML, CSS, JavaScript
-    - name: Misc.
-      value: Academic research, teaching, LaTeX typesetting and publishing.
+    - "CVPR 2026, Denver, CO: PaNDaS: Learnable Shape Interpolation Modeling with Localized Control."
+    - "PhD defense, University of Lille, November 25, 2025."
+    - "ECCV 2024, Milan: ScanTalk: 3D Talking Heads from Unregistered Scans."
+    - "Geometry for Statistics and AI (G-StAI) workshop: On robust learning of surface deformations."
 
 - title: Teaching
   type: time_table
   contents:
+    - title: Introduction to Deep Learning (M2)
+      institution: Polytech Lille, University of Lille, FR
+      year: 2024
+      maindescription: Lead instructor, 20h
     - title: Time Series Analysis
-      institution: Teaching Assistant
-      maindescription: 12h
+      institution: Polytech Lille, University of Lille, FR
+      maindescription: Teaching assistant, 12h
     - title: Web Development
-      institution: Teaching Assistant
-      maindescription: 32h
+      institution: Polytech Lille, University of Lille, FR
+      maindescription: Teaching assistant, 32h
     - title: Machine Learning
-      institution: Teaching Assistant
-      maindescription: 10h
+      maindescription: Teaching assistant, 10h
     - title: Databases
-      institution: Teaching Assistant
-      maindescription: 12h
-    - title: Introduction to Deep Learning
-      institution: Lead Instructor
-      maindescription: 20h
+      maindescription: Teaching assistant, 12h
 
 - title: Professional Service
   type: time_table
   contents:
-    - title: 3DOR2023
-      institution: Conference Event Organization
-      year: 2023
-      description:
-        - "Local organizer for the Symposium on 3D Object Retrieval 2023 (3DOR'23)."
-    - title: Joint CAP/RFIAP 2024
-      institution: Conference Event Organization
-      year: 2024
-      description:
-        - "Local organizer for CAP (Conference sur l'Apprentissage automatique) and RFIAP (Reconnaissance des Formes, Image, Apprentissage et Perception), held on July 1st-3rd 2024."
     - title: FG 2025
       institution: Conference Event Organization
       year: 2025
       description:
         - "Web Chair for the 19th IEEE International Conference on Automatic Face and Gesture Recognition (FG 2025)."
-
-- title: Talks
-  type: list
-  contents:
-    - Geometry for Statistics and AI (G-StAI) workshop. On robust learning of surface deformations.
+    - title: Joint CAP/RFIAP 2024
+      institution: Conference Event Organization
+      year: 2024
+      description:
+        - "Local organizer for CAP (Conférence sur l'Apprentissage automatique) and RFIAP (Reconnaissance des Formes, Image, Apprentissage et Perception), held on July 1-3, 2024."
+    - title: 3DOR 2023
+      institution: Conference Event Organization
+      year: 2023
+      description:
+        - "Local organizer for the Symposium on 3D Object Retrieval 2023 (3DOR'23)."
 
 - title: Reviewing Experience
   type: list
@@ -128,3 +108,17 @@
     - IEEE Transactions on Circuits and Systems for Video Technology
     - Computer Vision and Image Understanding (CVIU)
     - IEEE International Conference on Automatic Face and Gesture Recognition (FG)
+
+- title: Skills
+  type: map
+  contents:
+    - name: Languages
+      value: English (fluent) and French (native).
+    - name: Coding
+      value: Python, C++, SQL
+    - name: Databases
+      value: MySQL, PostgreSQL, SparkSQL
+    - name: Web Dev
+      value: HTML, CSS, JavaScript
+    - name: Misc.
+      value: Academic research, teaching, LaTeX typesetting and publishing.

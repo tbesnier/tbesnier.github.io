@@ -38,6 +38,10 @@ layout: default
                 {% include cv/time_table.liquid %}
               {% elsif entry.type == 'list_groups' %}
                 {% include cv/list_groups.liquid %}
+              {% elsif entry.type == 'bibliography' %}
+                <div class="cv-publications">
+                  {% bibliography --group_by none --template bib_cv %}
+                </div>
               {% else %}
                 {{ entry.contents }}
               {% endif %}

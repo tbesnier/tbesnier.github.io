@@ -2,17 +2,19 @@
   {% for content in entry.contents %}
     <li class="list-group-item">
       <div class="row">
-        {% if content.year %}
+        {% comment %} the date column is always there, so entries without a year stay aligned {% endcomment %}
           <div class="col-xs-2 cl-sm-2 col-md-2 text-center" style="width: 75px">
             <table class="table-cv">
               <tbody>
-                <tr>
-                  <td>
-                    <span class="badge font-weight-bold danger-color-dark text-uppercase align-middle" style="min-width: 75px">
-                      {{- content.year -}}
-                    </span>
-                  </td>
-                </tr>
+                {% if content.year %}
+                  <tr>
+                    <td>
+                      <span class="badge font-weight-bold danger-color-dark text-uppercase align-middle" style="min-width: 75px">
+                        {{- content.year -}}
+                      </span>
+                    </td>
+                  </tr>
+                {% endif %}
                 {% if content.location %}
                   <tr>
                     <td>
@@ -26,7 +28,6 @@
               </tbody>
             </table>
           </div>
-        {% endif %}
         <div class="col-xs-10 cl-sm-10 col-md-10 mt-2 mt-md-0">
           {% if content.title %}
             <h6 class="title font-weight-bold ml-1 ml-md-4">{{ content.title }}</h6>

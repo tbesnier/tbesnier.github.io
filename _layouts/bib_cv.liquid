@@ -1,0 +1,41 @@
+---
+---
+{% comment %}
+  One line per paper for the CV page (section type "bibliography" in _data/cv.yml).
+  Same data as the cards on /publications/ (_layouts/bib.liquid).
+{% endcomment %}
+<div class="cv-pub">
+  {% if entry.abbr %}<span class="cv-pub-badge">{{ entry.abbr }}</span>{% endif %}
+  <span class="cv-pub-title">{{ entry.title }}.</span>
+  <span class="cv-pub-authors">
+    {%- for author in entry.author_array -%}
+      {%- unless forloop.first -%}
+        {%- if forloop.last %}{% if forloop.length > 2 %},{% endif %} and {% else %}, {% endif -%}
+      {%- endunless -%}
+      {%- if site.scholar.last_name contains author.last and site.scholar.first_name contains author.first -%}
+        <strong>{{ author.first }} {{ author.last }}</strong>
+      {%- else -%}
+        {{ author.first }} {{ author.last }}
+      {%- endif -%}
+    {%- endfor -%}
+    .
+  </span>
+  <span class="cv-pub-venue">
+    {%- if entry.journal -%}
+      <em>{{ entry.journal }}</em>{% if entry.volume %} {{ entry.volume }}{% endif %}
+    {%- elsif entry.type == 'phdthesis' -%}
+      PhD thesis, {{ entry.school }}
+    {%- elsif entry.booktitle -%}
+      <em>{{ entry.booktitle }}</em>
+    {%- elsif entry.eprint -%}
+      arXiv preprint arXiv:{{ entry.eprint }}
+    {%- endif -%}
+    , {{ entry.year }}.
+  </span>
+  <span class="cv-pub-links">
+    {%- if entry.doi %}<a href="https://doi.org/{{ entry.doi }}">[DOI]</a>{% endif -%}
+    {%- if entry.arxiv %} <a href="https://arxiv.org/abs/{{ entry.arxiv }}">[arXiv]</a>{% endif -%}
+    {%- if entry.type == 'phdthesis' and entry.url %} <a href="{{ entry.url }}">[HAL]</a>{% endif -%}
+    {%- if entry.code %} <a href="{{ entry.code }}">[code]</a>{% endif -%}
+  </span>
+</div>

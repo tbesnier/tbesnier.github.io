@@ -11,7 +11,22 @@ layout: default
         {{ site.title }}
       {% endif %}
     </h1>
-    <p class="desc">{{ page.subtitle }}</p>
+    {% if page.subtitle %}
+      <p class="desc">{{ page.subtitle }}</p>
+    {% endif %}
+    {% if page.contact %}
+      <div class="contact-row">
+        {% if site.email %}
+          <a class="contact-item" href="mailto:{{ site.email | encode_email }}"
+            ><i class="fa-solid fa-envelope" aria-hidden="true"></i>{{ site.email }}</a
+          >
+        {% endif %}
+        {% if page.contact.address %}
+          <span class="contact-item"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>{{ page.contact.address }}</span>
+        {% endif %}
+        <span class="contact-icons">{% include social.liquid skip_email=true %}</span>
+      </div>
+    {% endif %}
   </header>
 
   <article>
@@ -40,6 +55,12 @@ layout: default
 
     <div class="clearfix">{{ content }}</div>
 
+    <!-- Research themes -->
+    {% if page.research %}
+      <h2>research</h2>
+      {% include research.liquid %}
+    {% endif %}
+
     <!-- News -->
     {% if page.news and site.announcements.enabled %}
       <h2>
@@ -60,15 +81,6 @@ layout: default
         <a href="{{ '/publications/' | relative_url }}" style="color: inherit">selected publications</a>
       </h2>
       {% include selected_papers.liquid %}
-    {% endif %}
-
-    <!-- Social -->
-    {% if page.social %}
-      <div class="social">
-        <div class="contact-icons">{% include social.liquid %}</div>
-
-        <div class="contact-note">{{ site.contact_note }}</div>
-      </div>
     {% endif %}
   </article>
 </div>
