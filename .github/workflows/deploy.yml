@@ -31,16 +31,18 @@ concurrency:
 
 jobs:
   deploy:
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest moves to new images (26.04+) that drop older Ruby
+    # patch releases and change the ImageMagick version under our feet.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "3.2.2"
+          ruby-version: "3.2" # latest 3.2.x patch release
           bundler-cache: true # installs and caches the gems from Gemfile.lock
 
       - name: Install ImageMagick
