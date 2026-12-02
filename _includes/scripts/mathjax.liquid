@@ -1,25 +1,22 @@
-{% if site.enable_math %}
-  {% unless page.pseudocode %}
-    <!-- MathJax -->
-    <script type="text/javascript">
-      window.MathJax = {
-        tex: {
-          tags: 'ams',
-        },
-      };
-    </script>
-    <script
-      defer
-      type="text/javascript"
-      id="MathJax-script"
-      src="{{ site.third_party_libraries.mathjax.url.js }}"
-      integrity="{{ site.third_party_libraries.mathjax.integrity.js }}"
-      crossorigin="anonymous"
-    ></script>
-    <script
-      defer
-      src="{{ site.third_party_libraries.polyfill.url.js }}"
-      crossorigin="anonymous"
-    ></script>
-  {% endunless %}
+{% comment %}
+  MathJax is ~1 MB, so it only loads on pages that set `math: true`
+  (notes get it by default, see `defaults` in _config.yml).
+{% endcomment %}
+{% if site.enable_math and page.math %}
+  <!-- MathJax -->
+  <script type="text/javascript">
+    window.MathJax = {
+      tex: {
+        tags: 'ams',
+      },
+    };
+  </script>
+  <script
+    defer
+    type="text/javascript"
+    id="MathJax-script"
+    src="{{ site.third_party_libraries.mathjax.url.js }}"
+    integrity="{{ site.third_party_libraries.mathjax.integrity.js }}"
+    crossorigin="anonymous"
+  ></script>
 {% endif %}

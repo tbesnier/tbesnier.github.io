@@ -2,7 +2,7 @@
 {% if ongoing_projects and ongoing_projects.size > 0 %}
   <div class="ongoing-project-grid">
     {% for project in ongoing_projects %}
-      <article class="ongoing-project-card">
+      <article class="ongoing-project-card{% unless project.image %} no-media{% endunless %}">
         {% if project.image %}
           <a
             class="ongoing-project-media"

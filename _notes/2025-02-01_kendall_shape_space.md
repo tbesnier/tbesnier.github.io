@@ -1,4 +1,5 @@
 ---
+published: false # blog is hidden, see _pages/notes.md
 layout: post
 title: "Kendall shape space: comparing shapes after removing pose and scale"
 date: 2025-02-01

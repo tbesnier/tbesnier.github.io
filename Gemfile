@@ -1,29 +1,15 @@
 source 'https://rubygems.org'
+
 group :jekyll_plugins do
-    gem 'classifier-reborn'
     gem 'jekyll'
-    gem 'jekyll-archives'
-    gem 'jekyll-email-protect'
-    gem 'jekyll-feed'
-    gem 'jekyll-get-json'
-    gem 'jekyll-imagemagick'
-    gem 'jekyll-jupyter-notebook'
-    gem 'jekyll-link-attributes'
-    gem 'jekyll-minifier'
-    gem 'jekyll-paginate-v2'
-    gem 'jekyll-regex-replace'
-    gem 'jekyll-scholar'
+    gem 'jekyll-email-protect'    # obfuscates the email address in links
+    gem 'jekyll-imagemagick'      # responsive .webp copies of images in assets/img
+    gem 'jekyll-link-attributes'  # opens external links in a new tab
+    gem 'jekyll-minifier'         # minifies the generated HTML/CSS/JS
+    gem 'jekyll-regex-replace'    # regex_replace filter used by _layouts/bib.liquid
+    gem 'jekyll-scholar'          # publications from _bibliography/papers.bib
     gem 'jekyll-sitemap'
-    gem 'jekyll-tabs'
-    gem 'jekyll-toc'
-    gem 'jekyll-twitter-plugin'
-    gem 'jemoji'
-    gem 'mini_racer'
-    gem 'unicode_utils'
-    gem 'webrick'
-end
-group :other_plugins do
-    gem 'css_parser'
-    gem 'feedjira'
-    gem 'httparty'
+    gem 'mini_racer'              # JavaScript runtime for jekyll-minifier
+    gem 'nokogiri'                # HTML parser used by jekyll-link-attributes (not declared by it)
+    gem 'webrick'                 # needed by `jekyll serve` on Ruby 3+
 end

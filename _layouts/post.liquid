@@ -18,8 +18,6 @@ layout: default
   </style>
 {% endif %}
 
-{% assign url_beginning = page.url | slice: 0, 6 %}
-
 <div class="post{% if is_note %} post-shell research-note{% endif %}">
   {% if is_note %}
     <header class="post-header note-post-header{% if note_preview %} has-preview{% endif %}">
@@ -86,35 +84,20 @@ layout: default
         {% if page.meta %}• {{ page.meta }}{% endif %}
       </p>
       <p class="post-tags">
-        {% if url_beginning == '/blog/' %}
-          <a href="{{ year | prepend: '/blog/' | prepend: site.baseurl}}"> <i class="fa-solid fa-calendar fa-sm"></i> {{ year }} </a>
-        {% else %}
-          <i class="fa-solid fa-calendar fa-sm"></i> {{ year }}
-        {% endif %}
+        <i class="fa-solid fa-calendar fa-sm"></i> {{ year }}
         {% if tags != '' %}
           &nbsp; &middot; &nbsp;
           {% for tag in page.tags %}
-            {% if url_beginning == '/blog/' %}
-              <a href="{{ tag | slugify | prepend: '/blog/tag/' | prepend: site.baseurl}}"> <i class="fa-solid fa-hashtag fa-sm"></i> {{ tag }}</a>
-            {% else %}
-              <i class="fa-solid fa-hashtag fa-sm"></i> {{ tag }}
-            {% endif %}
+            <i class="fa-solid fa-hashtag fa-sm"></i> {{ tag }}
             {% unless forloop.last %}
               &nbsp;
             {% endunless %}
           {% endfor %}
         {% endif %}
-
         {% if categories != '' %}
           &nbsp; &middot; &nbsp;
           {% for category in page.categories %}
-            {% if url_beginning == '/blog/' %}
-              <a href="{{ category | slugify | prepend: '/blog/category/' | prepend: site.baseurl}}">
-                <i class="fa-solid fa-tag fa-sm"></i> {{ category -}}
-              </a>
-            {% else %}
-              <i class="fa-solid fa-tag fa-sm"></i> {{ category }}
-            {% endif %}
+            <i class="fa-solid fa-tag fa-sm"></i> {{ category }}
             {% unless forloop.last %}
               &nbsp;
             {% endunless %}
@@ -125,20 +108,10 @@ layout: default
   {% endif %}
 
   <article class="post-content{% if is_note %} research-note-content{% endif %}">
-    {% if page.toc and page.toc.beginning %}
-      <div id="table-of-contents">
-        {% toc %}
-      </div>
-      <hr>
-    {% endif %}
     <div id="markdown-content">
       {{ content }}
     </div>
   </article>
-
-  {% if page.citation %}
-    {% include citation.liquid %}
-  {% endif %}
 
   {% if page.related_publications %}
     <h2>References</h2>
@@ -165,12 +138,5 @@ layout: default
         </div>
       </section>
     {% endif %}
-  {% endif %}
-
-  {% if site.disqus_shortname and page.disqus_comments %}
-    {% include disqus.liquid %}
-  {% endif %}
-  {% if site.giscus and page.giscus_comments %}
-    {% include giscus.liquid %}
   {% endif %}
 </div>

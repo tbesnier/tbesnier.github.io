@@ -109,26 +109,35 @@
               {% endif %}
             {% endif %}
           {% endfor %}
-          <li class="nav-item nav-item-coffee">
-            <a class="nav-link coffee-button" href="{{ '/coffee/' | relative_url }}" aria-label="coffee">
-              <span class="coffee-button-cup" aria-hidden="true">☕</span>
-            </a>
-          </li>
+          {% if site.coffee_url %}
+            <li class="nav-item nav-item-coffee">
+              <a
+                class="nav-link coffee-button"
+                href="{{ site.coffee_url }}"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="YouTube channel"
+                aria-label="YouTube channel (opens in a new tab)"
+              >
+                <span class="coffee-button-cup" aria-hidden="true">☕</span>
+              </a>
+            </li>
+          {% endif %}
           {% if site.search_enabled %}
             <!-- Search -->
             <li class="nav-item">
-              <button id="search-toggle" title="Search" onclick="openSearchModal()">
-                <span class="nav-link">ctrl k <i class="ti ti-search"></i></span>
+              <button id="search-toggle" title="Search" aria-label="Search" onclick="openSearchModal()">
+                <span class="nav-link"><span id="search-shortcut">ctrl k</span> {% include icons/search.svg %}</span>
               </button>
             </li>
           {% endif %}
           {% if site.enable_darkmode %}
-            <!-- Toogle theme mode -->
+            <!-- Toggle theme mode -->
             <li class="toggle-container">
-              <button id="light-toggle" title="Change theme">
-                <i class="ti ti-sun-moon" id="light-toggle-system"></i>
-                <i class="ti ti-moon-filled" id="light-toggle-dark"></i>
-                <i class="ti ti-sun-filled" id="light-toggle-light"></i>
+              <button id="light-toggle" title="Change theme" aria-label="Change theme">
+                <span id="light-toggle-system">{% include icons/sun-moon.svg %}</span>
+                <span id="light-toggle-dark">{% include icons/moon.svg %}</span>
+                <span id="light-toggle-light">{% include icons/sun.svg %}</span>
               </button>
             </li>
           {% endif %}
